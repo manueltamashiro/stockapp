@@ -1,0 +1,39 @@
+{
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": true
+  },
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "Read(./**)",
+      "Write(./**)",
+      "Edit(./**)",
+      "Glob(./**)",
+      "Grep(./**)",
+      "Read(/Users/manueltamashiro/ai-server/stockapp/.auto-claude/worktrees/tasks/001-create-an-application-which-helps-me-analyze-stock/**)",
+      "Write(/Users/manueltamashiro/ai-server/stockapp/.auto-claude/worktrees/tasks/001-create-an-application-which-helps-me-analyze-stock/**)",
+      "Edit(/Users/manueltamashiro/ai-server/stockapp/.auto-claude/worktrees/tasks/001-create-an-application-which-helps-me-analyze-stock/**)",
+      "Glob(/Users/manueltamashiro/ai-server/stockapp/.auto-claude/worktrees/tasks/001-create-an-application-which-helps-me-analyze-stock/**)",
+      "Grep(/Users/manueltamashiro/ai-server/stockapp/.auto-claude/worktrees/tasks/001-create-an-application-which-helps-me-analyze-stock/**)",
+      "Read(/Users/manueltamashiro/ai-server/stockapp/.auto-claude/worktrees/tasks/001-create-an-application-which-helps-me-analyze-stock/.auto-claude/specs/001-create-an-application-which-helps-me-analyze-stock/**)",
+      "Write(/Users/manueltamashiro/ai-server/stockapp/.auto-claude/worktrees/tasks/001-create-an-application-which-helps-me-analyze-stock/.auto-claude/specs/001-create-an-application-which-helps-me-analyze-stock/**)",
+      "Edit(/Users/manueltamashiro/ai-server/stockapp/.auto-claude/worktrees/tasks/001-create-an-application-which-helps-me-analyze-stock/.auto-claude/specs/001-create-an-application-which-helps-me-analyze-stock/**)",
+      "Read(/Users/manueltamashiro/ai-server/stockapp/.auto-claude/**)",
+      "Write(/Users/manueltamashiro/ai-server/stockapp/.auto-claude/**)",
+      "Edit(/Users/manueltamashiro/ai-server/stockapp/.auto-claude/**)",
+      "Glob(/Users/manueltamashiro/ai-server/stockapp/.auto-claude/**)",
+      "Grep(/Users/manueltamashiro/ai-server/stockapp/.auto-claude/**)",
+      "Bash(*)",
+      "WebFetch(*)",
+      "WebSearch(*)",
+      "mcp__context7__resolve-library-id(*)",
+      "mcp__context7__get-library-docs(*)",
+      "mcp__graphiti-memory__search_nodes(*)",
+      "mcp__graphiti-memory__search_facts(*)",
+      "mcp__graphiti-memory__add_episode(*)",
+      "mcp__graphiti-memory__get_episodes(*)",
+      "mcp__graphiti-memory__get_entity_edge(*)"
+    ]
+  }
+}
