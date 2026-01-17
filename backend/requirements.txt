@@ -1,0 +1,24 @@
+# FastAPI and Server
+fastapi[standard]==0.115.0
+uvicorn[standard]==0.32.0
+
+# Database
+sqlalchemy==2.0.36
+aiosqlite==0.20.0
+alembic==1.14.0
+
+# Data Validation and Settings
+pydantic==2.10.3
+pydantic-settings==2.6.1
+
+# Stock Data
+yfinance==0.2.50
+
+# AI Integration (GLM 4.7)
+zai-sdk==0.1.5
+
+# HTTP Client
+httpx==0.28.1
+
+# CORS Support
+python-multipart==0.0.17
