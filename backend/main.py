@@ -12,6 +12,7 @@ from contextlib import asynccontextmanager
 from database import init_db, close_db, get_db
 from api.stocks import router as stocks_router
 from api.portfolio import router as portfolio_router
+from api.watchlist import router as watchlist_router
 
 
 @asynccontextmanager
@@ -53,6 +54,7 @@ app.add_middleware(
 # Include routers
 app.include_router(stocks_router)
 app.include_router(portfolio_router)
+app.include_router(watchlist_router)
 
 
 @app.get("/")
