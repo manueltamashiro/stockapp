@@ -3,23 +3,23 @@
   "spec": "001-create-an-application-which-helps-me-analyze-stock",
   "state": "building",
   "subtasks": {
-    "completed": 19,
+    "completed": 32,
     "total": 36,
     "in_progress": 1,
     "failed": 0
   },
   "phase": {
-    "current": "Frontend UI Components",
+    "current": "Integration and End-to-End Testing",
     "id": null,
-    "total": 5
+    "total": 4
   },
   "workers": {
     "active": 0,
     "max": 1
   },
   "session": {
-    "number": 21,
+    "number": 34,
     "started_at": "2026-01-17T14:52:54.930458"
   },
-  "last_update": "2026-01-17T16:51:03.185038"
+  "last_update": "2026-01-17T17:34:12.411403"
 }
