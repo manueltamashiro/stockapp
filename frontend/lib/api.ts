@@ -39,13 +39,84 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
 export class APIErrorClass extends Error {
   status: number;
   detail: string;
+  userMessage: string;
 
   constructor(status: number, detail: string) {
     super(detail);
     this.name = 'APIError';
     this.status = status;
     this.detail = detail;
+    this.userMessage = getUserFriendlyErrorMessage(status, detail);
   }
+}
+
+/**
+ * Map technical error messages to user-friendly messages.
+ *
+ * @param status - HTTP status code
+ * @param detail - Raw error detail from API
+ * @returns User-friendly error message
+ */
+function getUserFriendlyErrorMessage(status: number, detail: string): string {
+  // Network errors (status 0)
+  if (status === 0) {
+    return 'Unable to connect to the server. Please check your internet connection.';
+  }
+
+  // 400 Bad Request
+  if (status === 400) {
+    if (detail.toLowerCase().includes('invalid') && detail.toLowerCase().includes('symbol')) {
+      return 'Invalid stock symbol. Please check the symbol and try again.';
+    }
+    if (detail.toLowerCase().includes('validation')) {
+      return 'Please check your input and try again.';
+    }
+    return 'Invalid request. Please try again.';
+  }
+
+  // 404 Not Found
+  if (status === 404) {
+    if (detail.toLowerCase().includes('stock') || detail.toLowerCase().includes('symbol')) {
+      return 'Stock not found. Please verify the symbol is correct.';
+    }
+    if (detail.toLowerCase().includes('portfolio')) {
+      return 'Portfolio not found. Start by adding stocks to your portfolio.';
+    }
+    if (detail.toLowerCase().includes('watchlist')) {
+      return 'Watchlist item not found.';
+    }
+    if (detail.toLowerCase().includes('profile')) {
+      return 'Profile not found. Please complete your financial profile.';
+    }
+    return 'Resource not found. Please refresh and try again.';
+  }
+
+  // 429 Too Many Requests
+  if (status === 429) {
+    return 'Too many requests. Please wait a moment and try again.';
+  }
+
+  // 500 Internal Server Error
+  if (status === 500) {
+    if (detail.toLowerCase().includes('stock') || detail.toLowerCase().includes('yfinance')) {
+      return 'Unable to fetch stock data. Please try again in a moment.';
+    }
+    if (detail.toLowerCase().includes('ai') || detail.toLowerCase().includes('insight')) {
+      return 'Unable to generate AI insights. Please try again later.';
+    }
+    return 'Server error. Please try again later.';
+  }
+
+  // 503 Service Unavailable
+  if (status === 503) {
+    if (detail.toLowerCase().includes('rate limit') || detail.toLowerCase().includes('quota')) {
+      return 'Service temporarily unavailable due to rate limiting. Please wait and try again.';
+    }
+    return 'Service temporarily unavailable. Please try again later.';
+  }
+
+  // Default fallback
+  return 'An unexpected error occurred. Please try again.';
 }
 
 /**

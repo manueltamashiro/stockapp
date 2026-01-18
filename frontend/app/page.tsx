@@ -34,10 +34,11 @@ export default async function Home() {
           item_count: 0,
         };
       } else {
-        portfolioError = error.detail;
+        // Use user-friendly error message
+        portfolioError = error.userMessage;
       }
     } else {
-      portfolioError = 'Failed to load portfolio data';
+      portfolioError = 'Failed to load portfolio data. Please try again.';
     }
   }
 
@@ -116,17 +117,25 @@ export default async function Home() {
                   </svg>
                   <div>
                     <h3 className="text-lg font-semibold text-red-400">
-                      Portfolio Error
+                      Unable to Load Portfolio
                     </h3>
                     <p className="text-sm text-red-300 mt-1">{portfolioError}</p>
                   </div>
                 </div>
-                <Link
-                  href="/portfolio"
-                  className="mt-4 inline-block px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-medium rounded-lg transition-colors"
-                >
-                  Go to Portfolio
-                </Link>
+                <div className="mt-4 flex gap-3">
+                  <Link
+                    href="/portfolio"
+                    className="inline-block px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-medium rounded-lg transition-colors"
+                  >
+                    Go to Portfolio
+                  </Link>
+                  <button
+                    onClick={() => window.location.reload()}
+                    className="inline-block px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white font-medium rounded-lg transition-colors"
+                  >
+                    Refresh Page
+                  </button>
+                </div>
               </div>
             ) : portfolioSummary && portfolioSummary.item_count > 0 ? (
               /* Portfolio Overview with Data */
