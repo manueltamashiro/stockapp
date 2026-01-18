@@ -23,7 +23,6 @@ export default async function StockPage({ params }: StockPageProps) {
   try {
     stockInfo = await api.stocks.getInfo(symbol);
   } catch (err) {
-    console.error('Failed to fetch stock info:', err);
     error = 'Stock not found';
   }
 
