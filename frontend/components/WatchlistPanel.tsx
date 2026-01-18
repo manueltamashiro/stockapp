@@ -147,20 +147,20 @@ export function WatchlistPanel({ className }: WatchlistPanelProps) {
   return (
     <div className={cn('space-y-6', className)}>
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold text-white tracking-tight">Watchlist</h2>
-          <p className="text-sm text-gray-400 mt-1">
+          <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">Watchlist</h2>
+          <p className="text-xs sm:text-sm text-gray-400 mt-1">
             {isLoading ? 'Loading...' : `${watchlist.length} stocks in watchlist`}
           </p>
         </div>
       </div>
 
       {/* Add Stock Form */}
-      <div className="rounded-lg border border-gray-800 bg-gray-900/50 p-6">
-        <h3 className="text-lg font-semibold text-white mb-4">Add Stock to Watchlist</h3>
+      <div className="rounded-lg border border-gray-800 bg-gray-900/50 p-4 sm:p-6">
+        <h3 className="text-base sm:text-lg font-semibold text-white mb-4">Add Stock to Watchlist</h3>
         <form onSubmit={handleAddStock} className="space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {/* Symbol Input */}
             <div>
               <label htmlFor="symbol" className="block text-sm font-medium text-gray-400 mb-2">
@@ -263,20 +263,20 @@ export function WatchlistPanel({ className }: WatchlistPanelProps) {
             <div
               key={item.id}
               className={cn(
-                'relative overflow-hidden rounded-lg border border-gray-800 bg-gradient-to-br p-6 shadow-lg transition-all hover:shadow-xl hover:border-gray-700',
+                'relative overflow-hidden rounded-lg border border-gray-800 bg-gradient-to-br p-4 sm:p-6 shadow-lg transition-all hover:shadow-xl hover:border-gray-700',
                 getCardBackgroundClass(item.change)
               )}
             >
-              <div className="flex items-start justify-between">
+              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
                 <div className="flex-1">
                   {/* Symbol and Company Name */}
                   <div className="flex items-start justify-between mb-4">
                     <div>
-                      <h3 className="text-xl font-bold text-white tracking-tight">
+                      <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight">
                         {item.symbol}
                       </h3>
                       {item.company_name && (
-                        <p className="text-sm text-gray-400 mt-1 line-clamp-1">
+                        <p className="text-xs sm:text-sm text-gray-400 mt-1 line-clamp-1">
                           {item.company_name}
                         </p>
                       )}
@@ -298,11 +298,11 @@ export function WatchlistPanel({ className }: WatchlistPanelProps) {
                   </div>
 
                   {/* Price Information */}
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     {/* Current Price */}
                     <div>
                       <p className="text-xs text-gray-500 mb-1">Current Price</p>
-                      <p className="text-2xl font-bold text-white">
+                      <p className="text-xl sm:text-2xl font-bold text-white">
                         {formatCurrency(item.current_price)}
                       </p>
                     </div>
@@ -327,10 +327,10 @@ export function WatchlistPanel({ className }: WatchlistPanelProps) {
                             d="M5 15l7-7 7 7"
                           />
                         </svg>
-                        <span className="text-lg font-semibold">
+                        <span className="text-base sm:text-lg font-semibold">
                           {item.change !== null ? formatCurrency(item.change) : 'N/A'}
                         </span>
-                        <span className="text-sm font-medium">
+                        <span className="text-xs sm:text-sm font-medium">
                           ({formatPercentage(item.change_percent)})
                         </span>
                       </div>
@@ -339,7 +339,7 @@ export function WatchlistPanel({ className }: WatchlistPanelProps) {
                     {/* Target Price */}
                     <div>
                       <p className="text-xs text-gray-500 mb-1">Target Price</p>
-                      <p className="text-2xl font-bold text-blue-400">
+                      <p className="text-xl sm:text-2xl font-bold text-blue-400">
                         {formatCurrency(item.target_price)}
                       </p>
                     </div>
@@ -348,7 +348,7 @@ export function WatchlistPanel({ className }: WatchlistPanelProps) {
                   {/* Notes */}
                   {item.notes && (
                     <div className="mt-4 pt-4 border-t border-gray-800">
-                      <p className="text-sm text-gray-400">{item.notes}</p>
+                      <p className="text-xs sm:text-sm text-gray-400">{item.notes}</p>
                     </div>
                   )}
 

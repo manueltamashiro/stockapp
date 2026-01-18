@@ -60,24 +60,24 @@ export function PortfolioOverview({
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-lg border border-gray-800 bg-gradient-to-br p-6 shadow-lg",
+        "relative overflow-hidden rounded-lg border border-gray-800 bg-gradient-to-br p-4 sm:p-6 shadow-lg",
         getCardBackgroundClass(),
         className
       )}
     >
       {/* Header */}
-      <div className="flex items-start justify-between mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
         <div>
-          <h2 className="text-2xl font-bold text-white tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
             Portfolio Overview
           </h2>
-          <p className="text-sm text-gray-400 mt-1">
+          <p className="text-xs sm:text-sm text-gray-400 mt-1">
             {summary.item_count === 1
               ? "1 stock in portfolio"
               : `${summary.item_count} stocks in portfolio`}
           </p>
         </div>
-        <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-gray-800/50 border border-gray-700">
+        <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-gray-800/50 border border-gray-700 self-start">
           <div
             className={cn(
               "w-2 h-2 rounded-full",
@@ -91,36 +91,36 @@ export function PortfolioOverview({
       </div>
 
       {/* Main Metrics Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
         {/* Total Value */}
         <div className="space-y-2">
-          <p className="text-sm text-gray-400 font-medium">Total Value</p>
-          <p className="text-3xl font-bold text-white tracking-tight">
+          <p className="text-xs sm:text-sm text-gray-400 font-medium">Total Value</p>
+          <p className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
             {formatCurrency(summary.total_value)}
           </p>
         </div>
 
         {/* Total Cost */}
         <div className="space-y-2">
-          <p className="text-sm text-gray-400 font-medium">Total Cost</p>
-          <p className="text-3xl font-bold text-gray-300 tracking-tight">
+          <p className="text-xs sm:text-sm text-gray-400 font-medium">Total Cost</p>
+          <p className="text-2xl sm:text-3xl font-bold text-gray-300 tracking-tight">
             {formatCurrency(summary.total_cost)}
           </p>
         </div>
 
         {/* Gains/Losses */}
-        <div className="space-y-2">
-          <p className="text-sm text-gray-400 font-medium">
+        <div className="space-y-2 sm:col-span-2 lg:col-span-1">
+          <p className="text-xs sm:text-sm text-gray-400 font-medium">
             Total {isPositive ? "Gain" : isNegative ? "Loss" : "Change"}
           </p>
-          <div className="flex items-baseline gap-3">
-            <p className={cn("text-3xl font-bold tracking-tight", getChangeColorClass())}>
+          <div className="flex items-baseline gap-2 sm:gap-3">
+            <p className={cn("text-2xl sm:text-3xl font-bold tracking-tight", getChangeColorClass())}>
               {isPositive ? "+" : ""}
               {formatCurrency(summary.total_gain_loss)}
             </p>
             <p
               className={cn(
-                "text-lg font-semibold",
+                "text-base sm:text-lg font-semibold",
                 getChangeColorClass()
               )}
             >

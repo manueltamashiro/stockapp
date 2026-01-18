@@ -46,33 +46,33 @@ export default async function Home() {
       {/* Header */}
       <header className="border-b border-gray-800 bg-gray-900/50 backdrop-blur-sm sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-              <h1 className="text-2xl font-bold text-white tracking-tight">
+              <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
                 Stock Analysis App
               </h1>
-              <p className="text-sm text-gray-400 mt-1">
+              <p className="text-xs sm:text-sm text-gray-400 mt-1">
                 AI-powered portfolio tracking and insights
               </p>
             </div>
 
             {/* Navigation */}
-            <nav className="flex gap-4">
+            <nav className="flex flex-wrap gap-2 sm:gap-4">
               <Link
                 href="/portfolio"
-                className="px-4 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800 rounded-lg transition-colors"
+                className="px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800 rounded-lg transition-colors"
               >
                 Portfolio
               </Link>
               <Link
                 href="/watchlist"
-                className="px-4 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800 rounded-lg transition-colors"
+                className="px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800 rounded-lg transition-colors"
               >
                 Watchlist
               </Link>
               <Link
                 href="/profile"
-                className="px-4 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800 rounded-lg transition-colors"
+                className="px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800 rounded-lg transition-colors"
               >
                 Profile
               </Link>
@@ -86,12 +86,12 @@ export default async function Home() {
         <div className="space-y-8">
           {/* Portfolio Overview Section */}
           <section>
-            <div className="flex items-center justify-between mb-6">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
               <div>
-                <h2 className="text-3xl font-bold text-white tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
                   Dashboard
                 </h2>
-                <p className="text-gray-400 mt-1">
+                <p className="text-sm text-gray-400 mt-1">
                   Overview of your portfolio and watchlist
                 </p>
               </div>
@@ -166,18 +166,18 @@ export default async function Home() {
 
           {/* Watchlist Section */}
           <section>
-            <div className="flex items-center justify-between mb-6">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
               <div>
-                <h3 className="text-2xl font-bold text-white tracking-tight">
+                <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
                   Watchlist
                 </h3>
-                <p className="text-gray-400 mt-1">
+                <p className="text-sm text-gray-400 mt-1">
                   Stocks you're tracking for potential investment
                 </p>
               </div>
               <Link
                 href="/watchlist"
-                className="px-4 py-2 text-sm font-medium text-blue-400 hover:text-blue-300 hover:bg-blue-950/30 rounded-lg transition-colors"
+                className="px-4 py-2 text-sm font-medium text-blue-400 hover:text-blue-300 hover:bg-blue-950/30 rounded-lg transition-colors self-start"
               >
                 Manage Watchlist →
               </Link>
@@ -191,7 +191,7 @@ export default async function Home() {
 
           {/* Quick Actions */}
           <section>
-            <h3 className="text-2xl font-bold text-white tracking-tight mb-6">
+            <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight mb-6">
               Quick Actions
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
