@@ -14,6 +14,7 @@ from api.stocks import router as stocks_router
 from api.portfolio import router as portfolio_router
 from api.watchlist import router as watchlist_router
 from api.profile import router as profile_router
+from api.insights import router as insights_router
 
 
 @asynccontextmanager
@@ -57,6 +58,7 @@ app.include_router(stocks_router)
 app.include_router(portfolio_router)
 app.include_router(watchlist_router)
 app.include_router(profile_router)
+app.include_router(insights_router)
 
 
 @app.get("/")
