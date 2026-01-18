@@ -1,5 +1,6 @@
 import { PortfolioSummary } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { Skeleton } from "@/components/ui/skeleton";
 
 interface PortfolioOverviewProps {
   summary: PortfolioSummary;
@@ -149,6 +150,61 @@ export function PortfolioOverview({
             : "bg-gradient-to-r from-transparent via-gray-600 to-transparent"
         )}
       />
+    </div>
+  );
+}
+
+/**
+ * PortfolioOverviewSkeleton component - Loading skeleton for PortfolioOverview.
+ *
+ * Displays a placeholder while portfolio data is being fetched.
+ * Matches the layout of PortfolioOverview for seamless transitions.
+ */
+export function PortfolioOverviewSkeleton({ className }: { className?: string }) {
+  return (
+    <div
+      className={cn(
+        "relative overflow-hidden rounded-lg border border-gray-800 bg-gradient-to-br from-gray-900/50 to-transparent p-4 sm:p-6 shadow-lg",
+        className
+      )}
+    >
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
+        <div className="flex-1">
+          <Skeleton className="h-7 sm:h-8 w-40 mb-2" />
+          <Skeleton className="h-4 w-32" />
+        </div>
+        <Skeleton className="h-6 w-20 rounded-full" />
+      </div>
+
+      {/* Main Metrics Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+        {/* Total Value */}
+        <div className="space-y-2">
+          <Skeleton className="h-4 w-24" />
+          <Skeleton className="h-8 sm:h-10 w-36" />
+        </div>
+
+        {/* Total Cost */}
+        <div className="space-y-2">
+          <Skeleton className="h-4 w-24" />
+          <Skeleton className="h-8 sm:h-10 w-36" />
+        </div>
+
+        {/* Gains/Losses */}
+        <div className="space-y-2 sm:col-span-2 lg:col-span-1">
+          <Skeleton className="h-4 w-24" />
+          <div className="flex items-baseline gap-2 sm:gap-3">
+            <Skeleton className="h-8 sm:h-10 w-28" />
+            <Skeleton className="h-6 w-20" />
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom accent line skeleton */}
+      <div className="absolute bottom-0 left-0 right-0 h-1">
+        <Skeleton className="h-full w-full" />
+      </div>
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { StockInfo } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { Skeleton } from "@/components/ui/skeleton";
 
 interface StockCardProps {
   stock: StockInfo;
@@ -185,6 +186,71 @@ export function StockCard({ stock, className }: StockCardProps) {
           isPositive ? "text-green-500" : isNegative ? "text-red-500" : "text-gray-600"
         )}
       />
+    </div>
+  );
+}
+
+/**
+ * StockCardSkeleton component - Loading skeleton for StockCard.
+ *
+ * Displays a placeholder while stock data is being fetched.
+ * Matches the layout of StockCard for seamless transitions.
+ */
+export function StockCardSkeleton({ className }: { className?: string }) {
+  return (
+    <div
+      className={cn(
+        "relative overflow-hidden rounded-lg border border-gray-800 bg-gradient-to-br from-gray-900/50 to-transparent p-6 shadow-lg",
+        className
+      )}
+    >
+      {/* Header: Symbol and Company Name */}
+      <div className="flex items-start justify-between mb-4">
+        <div className="flex-1">
+          <Skeleton className="h-8 w-24 mb-2" />
+          <Skeleton className="h-4 w-40" />
+        </div>
+        <Skeleton className="h-4 w-16" />
+      </div>
+
+      {/* Current Price */}
+      <div className="mb-4">
+        <Skeleton className="h-4 w-28 mb-2" />
+        <Skeleton className="h-10 w-40" />
+      </div>
+
+      {/* Price Change */}
+      <div className="mb-6">
+        <div className="flex items-center gap-2">
+          <Skeleton className="h-5 w-5" />
+          <Skeleton className="h-6 w-20" />
+          <Skeleton className="h-5 w-16" />
+        </div>
+      </div>
+
+      {/* Additional Metrics */}
+      <div className="grid grid-cols-2 gap-4 pt-4 border-t border-gray-800">
+        <div>
+          <Skeleton className="h-3 w-16 mb-1" />
+          <Skeleton className="h-4 w-20" />
+        </div>
+        <div>
+          <Skeleton className="h-3 w-16 mb-1" />
+          <Skeleton className="h-4 w-20" />
+        </div>
+        <div>
+          <Skeleton className="h-3 w-20 mb-1" />
+          <Skeleton className="h-4 w-20" />
+        </div>
+        <div>
+          <Skeleton className="h-3 w-16 mb-1" />
+          <Skeleton className="h-4 w-20" />
+        </div>
+        <div className="col-span-2">
+          <Skeleton className="h-3 w-20 mb-1" />
+          <Skeleton className="h-4 w-24" />
+        </div>
+      </div>
     </div>
   );
 }
